@@ -5,14 +5,13 @@ import com.shmbles.web.components.Header
 import com.shmbles.web.components.SocialBar
 import com.shmbles.web.models.Section
 import com.shmbles.web.models.Theme
+import com.shmbles.web.styles.MainButtonStyle
+import com.shmbles.web.styles.MainImageStyle
 import com.shmbles.web.util.Constants.FONT_FAMILY
 import com.shmbles.web.util.Constants.RESUME
 import com.shmbles.web.util.Constants.SECTION_WIDTH
 import com.shmbles.web.util.Res
-import com.varabyte.kobweb.compose.css.FontStyle
-import com.varabyte.kobweb.compose.css.FontWeight
-import com.varabyte.kobweb.compose.css.ObjectFit
-import com.varabyte.kobweb.compose.css.TextDecorationLine
+import com.varabyte.kobweb.compose.css.*
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -27,6 +26,7 @@ import com.varabyte.kobweb.silk.components.layout.SimpleGrid
 import com.varabyte.kobweb.silk.components.layout.numColumns
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
+import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.theme.breakpoint.rememberBreakpoint
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
@@ -117,8 +117,10 @@ fun MainText(breakpoint: Breakpoint) {
                 Text(RESUME)
             }
             Button(
-                attrs = Modifier.height(40.px).border(width = 0.px).borderRadius(r = 5.px).background(Theme.Primary.rgb)
+                attrs = MainButtonStyle.toModifier().height(40.px).border(width = 0.px).borderRadius(r = 5.px)
+                    .background(Theme.Primary.rgb)
                     .color(Colors.White)
+                    .cursor(Cursor.Pointer)
                     .toAttrs()
             ) {
                 Link(
@@ -134,6 +136,6 @@ fun MainText(breakpoint: Breakpoint) {
 @Composable
 fun MainImage() {
     Column(modifier = Modifier.fillMaxSize(80.percent).fillMaxHeight(), verticalArrangement = Arrangement.Bottom) {
-        Image(modifier = Modifier.fillMaxWidth(), src = Res.Image.main, description = "Main Image")
+        Image(modifier = MainImageStyle.toModifier().fillMaxWidth(), src = Res.Image.main, description = "Main Image")
     }
 }
