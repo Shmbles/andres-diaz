@@ -33,3 +33,12 @@ val LogoStyle = CssStyle {
         Modifier.transform { rotate((-10).deg) }
     }
 }
+
+val SocialLinkStyle = CssStyle {
+    base {
+        Modifier.color(Theme.Gray.rgb).transition(Transition.of(property = "color", duration = 200.ms))
+    }
+    hover {
+        Modifier.color(Theme.Primary.rgb)
+    }
+}
