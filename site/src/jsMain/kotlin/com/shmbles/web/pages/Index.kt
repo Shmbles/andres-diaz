@@ -1,6 +1,7 @@
 package com.shmbles.web.pages
 
 import androidx.compose.runtime.Composable
+import com.shmbles.web.sections.AboutSection
 import com.shmbles.web.sections.MainSection
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -18,5 +19,6 @@ fun HomePage() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         MainSection()
+        AboutSection()
     }
 }
