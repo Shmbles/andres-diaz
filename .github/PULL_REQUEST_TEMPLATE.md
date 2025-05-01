@@ -7,7 +7,7 @@
 <!-- Explains why these changes are necessary and what problem they solve -->
 
 ## 🔍 Type of change
-<! -- Mark with "x" the options that apply -->
+<!-- Mark with "x" the options that apply -->
 - [ ] 🐛 Bug fix
 - [ ] ✨ New feature
 - [ ] 💥 Breaking change
