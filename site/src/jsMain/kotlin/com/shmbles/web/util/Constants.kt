@@ -43,5 +43,6 @@ object Res {
         const val metrics = "metrics_icon.svg"
         const val tools = "tools_icon.svg"
         const val architecture = "architecture_icon.svg"
+        const val link = "link_icon.svg"
     }
 }
