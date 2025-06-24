@@ -10,6 +10,16 @@ enum class Portfolio(
     One(
         image = Res.Image.first_project,
         title = "ToDo Compose",
-        description = "Mobile App"
+        description = "Android App"
+    ),
+    Two(
+        image = Res.Image.second_project,
+        title = "Currency App",
+        description = "Android/iOS App"
+    ),
+    Three(
+        image = Res.Image.third_project,
+        title = "Split Wise",
+        description = "Android/iOS App"
     )
 }

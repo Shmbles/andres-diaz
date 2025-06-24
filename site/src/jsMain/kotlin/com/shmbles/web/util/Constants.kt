@@ -5,7 +5,7 @@ object Constants {
     const val FONT_FAMILY = "Roboto"
     const val GITHUB_PROJECTS = "https://github.com/Shmbles?tab=repositories"
     const val LINKEDIN = "https://www.linkedin.com/in/andres-diaz-238a25173/"
-    const val TODO_COMPOSE_LINK = "https://github.com/Shmbles/ToDoCompose"
+    const val TODO_COMPOSE_LINK = "https://github.com/Shmbles?tab=repositories"
 
     const val RESUME =
         "Software Developer with strong proficiency in Java and Kotlin, experienced in applying SOLID principles and design patterns (creational and behavioral) to build efficient, scalable, and maintainable systems. Solid understanding of software architecture and a commitment to delivering high-quality solutions. Recognized for problem-solving skills, effective communication, and teamwork. Passionate about continuous learning, collaboration, and achieving results through clear objectives and timely execution."
@@ -34,6 +34,8 @@ object Res {
         const val main = "main_image.png"
         const val about = "about_image.png"
         const val first_project = "first_project.svg"
+        const val second_project = "second_project.png"
+        const val third_project = "third_project.png"
     }
 
     object Icon {
