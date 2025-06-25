@@ -1,0 +1,15 @@
+<svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+    <!-- Negro para "Develop" -->
+    <text x="24.8" y="30"
+          font-family="Roboto"
+          font-size="25"
+          font-weight="bold"
+          fill="black">Develop</text>
+
+    <!-- Verde para "er" -->
+    <text x="106" y="30"
+          font-family="Roboto"
+          font-size="24"
+          font-weight="bold"
+          fill="#00A78E">er.</text>
+</svg>
