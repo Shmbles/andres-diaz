@@ -6,6 +6,7 @@ import com.varabyte.kobweb.compose.css.Visibility
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.silk.style.CssStyle
+import com.varabyte.kobweb.silk.style.selectors.hover
 import org.jetbrains.compose.web.css.ms
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
@@ -45,5 +46,14 @@ val PortfolioSectionStyle = CssStyle {
 
     cssRule(":hover > #columnParent > #portfolioDescription") {
         Modifier.translateX(5.percent)
+    }
+}
+
+val PortfolioArrowIconStyle = CssStyle {
+    base {
+        Modifier.color(Theme.Gray.rgb).transition(Transition.of(property = "translate", duration = 200.ms))
+    }
+    hover {
+        Modifier.color(Theme.Primary.rgb)
     }
 }

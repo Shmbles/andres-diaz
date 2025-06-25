@@ -33,9 +33,10 @@ object Res {
         const val logo = "logo.svg"
         const val main = "main_image.png"
         const val about = "about_image.png"
-        const val first_project = "first_project.svg"
-        const val second_project = "second_project.png"
-        const val third_project = "third_project.png"
+        const val todo_app = "ToDo.png"
+        const val spendtrack_app = "SpendTrack.png"
+        const val currency_app = "Currency.png"
+        const val splitwise_app = "SplitWise.png"
     }
 
     object Icon {
