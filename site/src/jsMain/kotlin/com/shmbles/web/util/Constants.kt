@@ -47,5 +47,9 @@ object Res {
         const val tools = "tools_icon.svg"
         const val architecture = "architecture_icon.svg"
         const val link = "link_icon.svg"
+        const val checkmark = "checkmark_icon.svg"
+        const val happy = "happy_icon.svg"
+        const val shield = "shield_icon.svg"
+        const val user = "user_icon.svg"
     }
 }

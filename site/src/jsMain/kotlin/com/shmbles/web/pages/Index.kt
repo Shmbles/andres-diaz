@@ -1,10 +1,7 @@
 package com.shmbles.web.pages
 
 import androidx.compose.runtime.Composable
-import com.shmbles.web.sections.AboutSection
-import com.shmbles.web.sections.MainSection
-import com.shmbles.web.sections.PortfolioSection
-import com.shmbles.web.sections.ServiceSection
+import com.shmbles.web.sections.*
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Alignment
@@ -24,5 +21,6 @@ fun HomePage() {
         AboutSection()
         ServiceSection()
         PortfolioSection()
+        AchievementsSection()
     }
 }
