@@ -1,0 +1,33 @@
+url: ${BASE_URL}#companies
+tags:
+  - web
+  - desktop
+  - mobile
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Guild History"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Selected Guild Emblem"
+    direction: DOWN
+    speed: 75
+    timeout: 25000
+- assertVisible: "Selected Guild Emblem"
+- assertVisible: "MercadoLibre — Software Engineer"
+- scrollUntilVisible:
+    element: "Pulppo"
+    direction: UP
+- tapOn: "Pulppo"
+- scrollUntilVisible:
+    element: "Pulppo — Android Developer"
+    direction: DOWN
+- assertVisible: "Pulppo — Android Developer"
+- scrollUntilVisible:
+    element: "Backbase"
+    direction: UP
+- tapOn: "Backbase"
+- scrollUntilVisible:
+    element: "Backbase — Android Developer"
+    direction: DOWN
+- assertVisible: "Backbase — Android Developer"

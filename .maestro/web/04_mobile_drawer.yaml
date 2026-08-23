@@ -1,0 +1,16 @@
+url: ${BASE_URL}
+tags:
+  - web
+  - mobile
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "ANDRES DIAZ"
+    timeout: 15000
+- tapOn:
+    id: "mobile-menu-button"
+- assertVisible: "Attributes"
+- assertVisible: "Traits"
+- assertVisible: "Guilds"
+- tapOn: "Traits"
+- assertVisible: "Elite Specializations"

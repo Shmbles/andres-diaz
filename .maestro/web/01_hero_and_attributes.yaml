@@ -1,0 +1,46 @@
+url: ${BASE_URL}
+tags:
+  - web
+  - desktop
+  - mobile
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "ANDRES DIAZ"
+    timeout: 15000
+- tapOn:
+    id: "lang-toggle"
+- assertVisible: "Hola, Comandante — Soy"
+- tapOn:
+    id: "lang-toggle"
+- assertVisible: "Hello, Commander — I'm"
+- scrollUntilVisible:
+    element:
+      id: "copy-email-button"
+    direction: DOWN
+- tapOn:
+    id: "copy-email-button"
+- assertVisible: ".*Copied.*"
+- scrollUntilVisible:
+    element: "Hero Sheet"
+    direction: DOWN
+- assertVisible: "Hero Sheet"
+- scrollUntilVisible:
+    element: "Kotlin / Java"
+    direction: DOWN
+- assertVisible: "Kotlin / Java"
+- scrollUntilVisible:
+    element: "60 FPS"
+    direction: DOWN
+- assertVisible: "60 FPS"
+- scrollUntilVisible:
+    element: "Why Hire Me?"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Core Attributes"
+    direction: DOWN
+- assertVisible: "Core Attributes"
+- scrollUntilVisible:
+    element: "Resilience"
+    direction: DOWN
+- assertVisible: "Resilience"
