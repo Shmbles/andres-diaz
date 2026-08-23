@@ -1,0 +1,75 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Run Tests
+        run: ./gradlew :site:jsBrowserTest --no-daemon
+
+      - name: Export Kobweb Site
+        run: ./gradlew :site:kobwebExport -PkobwebExportLayout=STATIC --no-daemon
+
+      - name: Ensure .nojekyll exists
+        run: touch site/.kobweb/site/.nojekyll
+
+      - name: Install Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run Maestro E2E Tests (Desktop & Mobile)
+        run: |
+          chmod +x ./scripts/run-maestro-web.sh
+          ./scripts/run-maestro-web.sh
+
+      - name: Upload Maestro Debug Artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-web-reports
+          path: build/maestro-web
+          if-no-files-found: ignore
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'site/.kobweb/site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+url: ${BASE_URL}#armory
+tags:
+  - web
+  - desktop
+  - mobile
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Featured Quests"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "RaccoonKMP"
+    direction: DOWN
+- assertVisible: "RaccoonKMP"
+- scrollUntilVisible:
+    element: "RaccoonServer"
+    direction: DOWN
+- assertVisible: "RaccoonServer"
+- scrollUntilVisible:
+    element: "andres-diaz"
+    direction: DOWN
+- assertVisible: "andres-diaz"

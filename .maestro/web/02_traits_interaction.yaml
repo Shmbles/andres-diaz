@@ -1,0 +1,39 @@
+url: ${BASE_URL}#service
+tags:
+  - web
+  - desktop
+  - mobile
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Elite Specializations"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Android Development"
+    direction: DOWN
+- assertVisible: "Android Development"
+- scrollUntilVisible:
+    element: "Architecture"
+    direction: UP
+- tapOn: "Architecture"
+- scrollUntilVisible:
+    element: "Architecture and Patterns"
+    direction: DOWN
+- assertVisible: "Architecture and Patterns"
+- assertVisible: "Master · Foundation"
+- scrollUntilVisible:
+    element: "Telemetry"
+    direction: UP
+- tapOn: "Telemetry"
+- scrollUntilVisible:
+    element: "Metrics and Traceability"
+    direction: DOWN
+- assertVisible: "Metrics and Traceability"
+- scrollUntilVisible:
+    element: "Quality"
+    direction: UP
+- tapOn: "Quality"
+- scrollUntilVisible:
+    element: "Testing and Release"
+    direction: DOWN
+- assertVisible: "Testing and Release"

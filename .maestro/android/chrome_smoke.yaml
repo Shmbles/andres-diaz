@@ -1,0 +1,27 @@
+appId: com.android.chrome
+tags:
+  - android
+---
+- openLink: ${BASE_URL}
+- runFlow:
+    when:
+      visible: "Use without an account|Accept & continue|No thanks|Got it"
+    commands:
+      - tapOn:
+          text: "Use without an account|Accept & continue|No thanks|Got it"
+          optional: true
+- extendedWaitUntil:
+    visible: "ANDRES DIAZ"
+    timeout: 20000
+- assertVisible: "Hero Sheet"
+- takeScreenshot: android_01_hero
+- openLink: ${BASE_URL}#service
+- extendedWaitUntil:
+    visible: "Elite Specializations"
+    timeout: 15000
+- takeScreenshot: android_02_traits
+- openLink: ${BASE_URL}#companies
+- extendedWaitUntil:
+    visible: "Guild History"
+    timeout: 15000
+- takeScreenshot: android_03_guilds
